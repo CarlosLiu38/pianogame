@@ -73,7 +73,7 @@ window.NOCTURNE_SONGS = [
       { notes: "E5", beats: 0.5 }, { notes: "E5", beats: 0.5 },
       { notes: "D5", beats: 1 }, { notes: "C5", beats: 1 },
       { notes: "A4", beats: 1 },{ notes: "B4", beats: 1 }, 
-      { notes: "A4", beats: 4 }
+      { notes: "A4", beats: 4 },
 
  
       { notes: "A4", beats: 1 }, { notes: "E5", beats: 1 },
