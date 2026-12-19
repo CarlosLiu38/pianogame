@@ -1,0 +1,159 @@
+/*
+ * Nocturne 键盘钢琴 · 内置示范曲库
+ * ------------------------------------------------------------
+ * 这是与「键盘钢琴.html」同级的曲谱数据文件，页面启动时会自动读取。
+ * 添加新曲目：在下面的数组中复制一个 { ... } 对象，改好字段并保存，刷新页面即可。
+ * 字段说明与完整示例请查看同级的「钢琴曲谱说明.md」。
+ *
+ * 注意：这里是 JavaScript 数据文件（保留 window.NOCTURNE_SONGS = [ ... ]; 外壳），
+ * 不是纯 JSON；这样在直接双击打开 HTML（file://）时也能离线加载，而不会被浏览器的
+ * 本地 JSON 读取限制拦截。若要上传本地曲谱，请使用纯 JSON 格式（参见 曲谱示例.json）。
+ */
+window.NOCTURNE_SONGS = [
+  {
+    id: "twinkle",
+    title: "小星星",
+    subtitle: "Twinkle, Twinkle, Little Star",
+    difficulty: "入门",
+    bpm: 112,
+    gate: 0.82,
+    events: [
+      { notes: "C4", beats: 1 }, { notes: "C4", beats: 1 },
+      { notes: "G4", beats: 1 }, { notes: "G4", beats: 1 },
+      { notes: "A4", beats: 1 }, { notes: "A4", beats: 1 },
+      { notes: "G4", beats: 2 },
+      { notes: "F4", beats: 1 }, { notes: "F4", beats: 1 },
+      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "D4", beats: 1 }, { notes: "D4", beats: 1 },
+      { notes: "C4", beats: 2 },
+
+      { notes: "G4", beats: 1 }, { notes: "G4", beats: 1 },
+      { notes: "F4", beats: 1 }, { notes: "F4", beats: 1 },
+      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "D4", beats: 2 },
+      { notes: "G4", beats: 1 }, { notes: "G4", beats: 1 },
+      { notes: "F4", beats: 1 }, { notes: "F4", beats: 1 },
+      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "D4", beats: 2 },
+
+      { notes: "C4", beats: 1 }, { notes: "C4", beats: 1 },
+      { notes: "G4", beats: 1 }, { notes: "G4", beats: 1 },
+      { notes: "A4", beats: 1 }, { notes: "A4", beats: 1 },
+      { notes: "G4", beats: 2 },
+      { notes: "F4", beats: 1 }, { notes: "F4", beats: 1 },
+      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "D4", beats: 1 }, { notes: "D4", beats: 1 },
+      { notes: "C4", beats: 2 }
+    ]
+  },
+  {
+    id: "anonymous1",
+    title: "匿名歌曲1",
+    subtitle: "anonymous1",
+    difficulty: "入门",
+    bpm: 80,
+    gate: 0.82,
+    events: [
+      { notes: "A4", beats: 1 }, { notes: "E5", beats: 1 },
+      { notes: "D5", beats: 0.5 }, { notes: "G5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 }, { notes: "D5", beats: 0.5 },
+      { notes: "E5", beats: 1 },{ notes: "E5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 },{ notes: "D5", beats: 2 },
+
+      { notes: "C5", beats: 1 }, { notes: "A4", beats: 1 },
+      { notes: "G4", beats: 1 }, { notes: "E4", beats: 0.5 },
+      { notes: "G4", beats: 0.5 }, { notes: "A4", beats: 4 },
+
+      { notes: "C5", beats: 1 },{ notes: "A4", beats: 1 }, 
+      { notes: "D5", beats: 0.5 },{ notes: "C5", beats: 0.5 }, 
+      { notes: "D5", beats: 0.5 },{ notes: "E5", beats: 0.5 }, 
+      { notes: "G5", beats: 1 },{ notes: "E5", beats: 0.5 },
+      { notes: "D5", beats: 0.5 }, { notes: "E5", beats: 1 },
+
+      { notes: "E5", beats: 0.5 }, { notes: "E5", beats: 0.5 },
+      { notes: "D5", beats: 1 }, { notes: "C5", beats: 1 },
+      { notes: "A4", beats: 1 },{ notes: "B4", beats: 1 }, 
+      { notes: "A4", beats: 4 }
+
+ 
+      { notes: "A4", beats: 1 }, { notes: "E5", beats: 1 },
+      { notes: "D5", beats: 0.5 }, { notes: "G5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 }, { notes: "D5", beats: 0.5 },
+      { notes: "E5", beats: 1 },{ notes: "E5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 },{ notes: "D5", beats: 2 },
+
+      { notes: "C5", beats: 1 }, { notes: "A4", beats: 1 },
+      { notes: "G4", beats: 1 }, { notes: "E4", beats: 0.5 },
+      { notes: "G4", beats: 0.5 }, { notes: "A4", beats: 4 },
+
+      { notes: "C5", beats: 1 },{ notes: "A4", beats: 1 }, 
+      { notes: "D5", beats: 0.5 },{ notes: "C5", beats: 0.5 }, 
+      { notes: "D5", beats: 0.5 },{ notes: "E5", beats: 0.5 }, 
+      { notes: "G5", beats: 1 },{ notes: "E5", beats: 0.5 },
+      { notes: "D5", beats: 0.5 }, { notes: "E5", beats: 1 },
+
+      { notes: "E5", beats: 0.5 }, { notes: "E5", beats: 0.5 },
+      { notes: "D5", beats: 1 }, { notes: "C5", beats: 1 },
+      { notes: "A4", beats: 1 },{ notes: "B4", beats: 1 }, 
+      { notes: "A4", beats: 4 } 
+
+    ]
+  },
+
+  {
+    id: "ode",
+    title: "欢乐颂",
+    subtitle: "Ode to Joy",
+    composer: "L. v. Beethoven",
+    difficulty: "入门",
+    bpm: 114,
+    gate: 0.86,
+    events: [
+      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "F4", beats: 1 }, { notes: "G4", beats: 1 },
+      { notes: "G4", beats: 1 }, { notes: "F4", beats: 1 },
+      { notes: "E4", beats: 1 }, { notes: "D4", beats: 1 },
+      { notes: "C4", beats: 1 }, { notes: "C4", beats: 1 },
+      { notes: "D4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "E4", beats: 1.5 }, { notes: "D4", beats: 0.5 },
+      { notes: "D4", beats: 2 },
+
+      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "F4", beats: 1 }, { notes: "G4", beats: 1 },
+      { notes: "G4", beats: 1 }, { notes: "F4", beats: 1 },
+      { notes: "E4", beats: 1 }, { notes: "D4", beats: 1 },
+      { notes: "C4", beats: 1 }, { notes: "C4", beats: 1 },
+      { notes: "D4", beats: 1 }, { notes: "E4", beats: 1 },
+      { notes: "D4", beats: 1.5 }, { notes: "C4", beats: 0.5 },
+      { notes: "C4", beats: 2 }
+    ]
+  },
+  {
+    id: "elise",
+    title: "致爱丽丝",
+    subtitle: "Für Elise · Bagatelle No. 25",
+    composer: "L. v. Beethoven",
+    difficulty: "进阶",
+    bpm: 126,
+    gate: 0.9,
+    events: [
+      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 }, { notes: "B4", beats: 0.5 },
+      { notes: "D5", beats: 0.5 }, { notes: "C5", beats: 0.5 },
+      { notes: "A4", beats: 2 },
+
+      { notes: "C4", beats: 0.5 }, { notes: "E4", beats: 0.5 },
+      { notes: "A4", beats: 0.5 }, { notes: "B4", beats: 1.5 },
+      { notes: "E4", beats: 0.5 }, { notes: "G#4", beats: 0.5 },
+      { notes: "B4", beats: 0.5 }, { notes: "C5", beats: 1.5 },
+
+      { notes: "E4", beats: 0.5 },
+      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
+      { notes: "E5", beats: 0.5 }, { notes: "B4", beats: 0.5 },
+      { notes: "D5", beats: 0.5 }, { notes: "C5", beats: 0.5 },
+      { notes: "A4", beats: 2 }
+    ]
+  }
+];

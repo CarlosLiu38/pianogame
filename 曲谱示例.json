@@ -1,0 +1,96 @@
+[
+  {
+    "id": "scale-practice",
+    "title": "音阶小练习",
+    "subtitle": "C Major Scale",
+    "difficulty": "入门",
+    "bpm": 100,
+    "gate": 0.85,
+    "events": [
+      {
+        "notes": "C4",
+        "beats": 1
+      },
+      {
+        "notes": "D4",
+        "beats": 1
+      },
+      {
+        "notes": "E4",
+        "beats": 1
+      },
+      {
+        "notes": "F4",
+        "beats": 1
+      },
+      {
+        "notes": "G4",
+        "beats": 1
+      },
+      {
+        "notes": "A4",
+        "beats": 1
+      },
+      {
+        "notes": "B4",
+        "beats": 1
+      },
+      {
+        "notes": "C5",
+        "beats": 2
+      }
+    ]
+  },
+  {
+    "id": "chord-warmup",
+    "title": "和弦热身",
+    "subtitle": "C – F – G – C",
+    "difficulty": "入门",
+    "bpm": 84,
+    "gate": 0.9,
+    "events": [
+      {
+        "notes": "C4 E4 G4",
+        "beats": 2
+      },
+      {
+        "notes": "F4 A4 C5",
+        "beats": 2
+      },
+      {
+        "notes": "G4 B4 D5",
+        "beats": 2
+      },
+      {
+        "notes": "C4 E4 G4",
+        "beats": 2
+      }
+    ]
+  },
+  {
+    "id": "high-register",
+    "title": "移调小练习",
+    "subtitle": "C6 – D6 – E6 – C6",
+    "difficulty": "入门",
+    "bpm": 96,
+    "gate": 0.85,
+    "events": [
+      {
+        "notes": "C6",
+        "beats": 1
+      },
+      {
+        "notes": "D6",
+        "beats": 1
+      },
+      {
+        "notes": "E6",
+        "beats": 1
+      },
+      {
+        "notes": "C6",
+        "beats": 2
+      }
+    ]
+  }
+]
