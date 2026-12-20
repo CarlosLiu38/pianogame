@@ -99,61 +99,106 @@ window.NOCTURNE_SONGS = [
 
     ]
   },
-
-  {
-    id: "ode",
-    title: "欢乐颂",
-    subtitle: "Ode to Joy",
-    composer: "L. v. Beethoven",
+{
+    id: "anonymous1full",
+    title: "匿名歌曲1完整版",
+    subtitle: "anonymous1full",
     difficulty: "入门",
-    bpm: 114,
-    gate: 0.86,
+    bpm: 80,
+    gate: 0.82,
     events: [
-      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
-      { notes: "F4", beats: 1 }, { notes: "G4", beats: 1 },
-      { notes: "G4", beats: 1 }, { notes: "F4", beats: 1 },
-      { notes: "E4", beats: 1 }, { notes: "D4", beats: 1 },
-      { notes: "C4", beats: 1 }, { notes: "C4", beats: 1 },
-      { notes: "D4", beats: 1 }, { notes: "E4", beats: 1 },
-      { notes: "E4", beats: 1.5 }, { notes: "D4", beats: 0.5 },
-      { notes: "D4", beats: 2 },
+      { notes: "6,", beats: 1 }, { notes: "3", beats: 1 },
+      { notes: "2", beats: 0.5 }, { notes: "5", beats: 0.5 },
+      { notes: "3", beats: 0.5 }, { notes: "2", beats: 0.5 },
+      { notes: "3", beats: 1 },{ notes: "3", beats: 0.5 },
+      { notes: "3", beats: 0.5 },{ notes: "2", beats: 2 },
 
-      { notes: "E4", beats: 1 }, { notes: "E4", beats: 1 },
-      { notes: "F4", beats: 1 }, { notes: "G4", beats: 1 },
-      { notes: "G4", beats: 1 }, { notes: "F4", beats: 1 },
-      { notes: "E4", beats: 1 }, { notes: "D4", beats: 1 },
-      { notes: "C4", beats: 1 }, { notes: "C4", beats: 1 },
-      { notes: "D4", beats: 1 }, { notes: "E4", beats: 1 },
-      { notes: "D4", beats: 1.5 }, { notes: "C4", beats: 0.5 },
-      { notes: "C4", beats: 2 }
-    ]
-  },
-  {
-    id: "elise",
-    title: "致爱丽丝",
-    subtitle: "Für Elise · Bagatelle No. 25",
-    composer: "L. v. Beethoven",
-    difficulty: "进阶",
-    bpm: 126,
-    gate: 0.9,
-    events: [
-      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
-      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
-      { notes: "E5", beats: 0.5 }, { notes: "B4", beats: 0.5 },
-      { notes: "D5", beats: 0.5 }, { notes: "C5", beats: 0.5 },
-      { notes: "A4", beats: 2 },
+      { notes: "1", beats: 1 }, { notes: "6,", beats: 1 },
+      { notes: "5,", beats: 1 }, { notes: "3,", beats: 0.5 },
+      { notes: "5,", beats: 0.5 }, { notes: "6,", beats: 4 },
 
-      { notes: "C4", beats: 0.5 }, { notes: "E4", beats: 0.5 },
-      { notes: "A4", beats: 0.5 }, { notes: "B4", beats: 1.5 },
-      { notes: "E4", beats: 0.5 }, { notes: "G#4", beats: 0.5 },
-      { notes: "B4", beats: 0.5 }, { notes: "C5", beats: 1.5 },
+      { notes: "1", beats: 1 },{ notes: "6,", beats: 1 }, 
+      { notes: "2", beats: 0.5 },{ notes: "1", beats: 0.5 }, 
+      { notes: "2", beats: 0.5 },{ notes: "3", beats: 0.5 }, 
+      { notes: "5", beats: 1 },{ notes: "3", beats: 0.5 },
+      { notes: "2", beats: 0.5 }, { notes: "3", beats: 1 },
 
-      { notes: "E4", beats: 0.5 },
-      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
-      { notes: "E5", beats: 0.5 }, { notes: "D#5", beats: 0.5 },
-      { notes: "E5", beats: 0.5 }, { notes: "B4", beats: 0.5 },
-      { notes: "D5", beats: 0.5 }, { notes: "C5", beats: 0.5 },
-      { notes: "A4", beats: 2 }
+      { notes: "3", beats: 0.5 }, { notes: "3", beats: 0.5 },
+      { notes: "2", beats: 1 }, { notes: "1", beats: 1 },
+      { notes: "6,", beats: 1 },{ notes: "5,", beats: 1 }, 
+      { notes: "6,", beats: 4 },
+
+ 
+      { notes: "6,", beats: 1 }, { notes: "3", beats: 1 },
+      { notes: "2", beats: 0.5 }, { notes: "5", beats: 0.5 },
+      { notes: "3", beats: 0.5 }, { notes: "2", beats: 0.5 },
+      { notes: "3", beats: 1 },{ notes: "3", beats: 0.5 },
+      { notes: "3", beats: 0.5 },{ notes: "2", beats: 2 },
+
+      { notes: "1", beats: 1 }, { notes: "6,", beats: 1 },
+      { notes: "5,", beats: 1 }, { notes: "3,", beats: 0.5 },
+      { notes: "5,", beats: 0.5 }, { notes: "6,", beats: 4 },
+
+      { notes: "1", beats: 1 },{ notes: "6,", beats: 1 }, 
+      { notes: "2", beats: 0.5 },{ notes: "1", beats: 0.5 }, 
+      { notes: "2", beats: 0.5 },{ notes: "3", beats: 0.5 }, 
+      { notes: "5", beats: 1 },{ notes: "3", beats: 0.5 },
+      { notes: "2", beats: 0.5 }, { notes: "3", beats: 1 },
+
+      { notes: "3", beats: 0.5 }, { notes: "3", beats: 0.5 },
+      { notes: "2", beats: 1 }, { notes: "1", beats: 1 },
+      { notes: "6,", beats: 1 },{ notes: "5,", beats: 1 }, 
+      { notes: "6,", beats: 3 }, 
+
+
+      { notes: "3", beats: 0.5 }, { notes: "5", beats: 0.5 },
+      { notes: "6", beats: 1 }, { notes: "6", beats: 0.5 },
+      { notes: "6", beats: 0.5 },{ notes: "5", beats: 1 }, 
+      { notes: "3", beats: 0.5 }, { notes: "2", beats: 0.5 },
+      { notes: "3", beats: 1 }, { notes: "5", beats: 0.5 },
+      { notes: "3", beats: 0.5 },{ notes: "2", beats: 1 }, 
+
+      { notes: "3", beats: 1 }, { notes: "3", beats: 1 },
+      { notes: "2", beats: 0.5 }, { notes: "3", beats: 0.5 },
+      { notes: "2", beats: 0.5 },{ notes: "1", beats: 0.5 },
+      { notes: "6,", beats: 1 }, { notes: "5,", beats: 0.5 },
+      { notes: "5,", beats: 0.5 },{ notes: "6,", beats: 1 },
+      { notes: "6,", beats: 0.5 },
+
+      { notes: "1", beats: 0.5 }, { notes: "2", beats: 1 },
+      { notes: "6,", beats: 0.5 }, { notes: "1", beats: 0.5 },
+      { notes: "2", beats: 1 },{ notes: "2", beats: 0.5 },
+      { notes: "3", beats: 0.5 },{ notes: "5", beats: 3 },
+
+      { notes: "3", beats: 0.5 }, { notes: "5", beats: 0.5 },
+      { notes: "6", beats: 1 }, { notes: "1'", beats: 1 },
+      { notes: "7", beats: 0.5 },{ notes: "6", beats: 0.5 },
+      { notes: "5", beats: 1 },{ notes: "6", beats: 3 },
+
+
+      { notes: "3", beats: 0.5 }, { notes: "5", beats: 0.5 },
+      { notes: "6", beats: 1 }, { notes: "6", beats: 0.5 },
+      { notes: "6", beats: 0.5 },{ notes: "5", beats: 1 }, 
+      { notes: "3", beats: 0.5 }, { notes: "2", beats: 0.5 },
+      { notes: "3", beats: 1 }, { notes: "5", beats: 0.5 },
+      { notes: "3", beats: 0.5 },{ notes: "2", beats: 1 }, 
+
+      { notes: "3", beats: 1 }, { notes: "3", beats: 1 },
+      { notes: "2", beats: 0.5 }, { notes: "3", beats: 0.5 },
+      { notes: "2", beats: 0.5 },{ notes: "1", beats: 0.5 },
+      { notes: "6,", beats: 1 }, { notes: "5,", beats: 0.5 },
+      { notes: "5,", beats: 0.5 },{ notes: "6,", beats: 1 },
+      { notes: "6,", beats: 0.5 },
+
+      { notes: "1", beats: 0.5 }, { notes: "2", beats: 1 },
+      { notes: "6,", beats: 0.5 }, { notes: "1", beats: 0.5 },
+      { notes: "2", beats: 1 },{ notes: "2", beats: 0.5 },
+      { notes: "3", beats: 0.5 },{ notes: "5", beats: 3 },
+
+      { notes: "3", beats: 0.5 }, { notes: "5", beats: 0.5 },
+      { notes: "6", beats: 1 }, { notes: "1'", beats: 1 },
+      { notes: "7", beats: 0.5 },{ notes: "6", beats: 0.5 },
+      { notes: "5", beats: 1 },{ notes: "6", beats: 3 },
     ]
   }
 ];
