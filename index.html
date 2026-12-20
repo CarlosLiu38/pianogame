@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0908">
-  <meta name="description" content="Nocturne 键盘钢琴：用电脑键盘或鼠标弹奏的 24 键虚拟钢琴，支持和弦、延音、F/7 移调、试听示范，以及带时机评分的落键跟弹练习。">
+  <meta name="description" content="Nocturne 键盘钢琴：24 键虚拟钢琴，每首曲目可选钢琴或简谱模式试听、跟弹；支持简谱数字键、0+数字升降音、8/9 移八度、带时机的落键练习与百万分制评分。">
   <title>键盘钢琴 · Nocturne</title>
   <style>
     :root {
@@ -245,6 +245,7 @@
     }
     .hint .range { color: var(--faint); margin: 0 -1px; }
     .hint .hint-label { margin-left: 3px; }
+    .jianpu-hints { display: none; }
 
     /* ---------- now playing card ---------- */
     .now-card {
@@ -580,7 +581,8 @@
       0% { border-color: rgba(226, 180, 117, 0.72); box-shadow: 0 0 0 0 rgba(226, 180, 117, 0.42); }
       100% { border-color: transparent; box-shadow: 0 0 0 10px rgba(226, 180, 117, 0); }
     }
-    .mode-switch {
+    .mode-switch,
+    .notation-switch {
       display: inline-flex;
       flex: 0 0 auto;
       align-items: center;
@@ -591,9 +593,10 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.028);
     }
-    .mode-btn {
+    .mode-btn,
+    .notation-btn {
       height: 26px;
-      padding: 0 9px;
+      padding: 0 8px;
       border: 0;
       border-radius: 999px;
       background: transparent;
@@ -606,11 +609,13 @@
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
-    .mode-btn:hover:not(.is-active) {
+    .mode-btn:hover:not(.is-active),
+    .notation-btn:hover:not(.is-active) {
       background: rgba(255, 255, 255, 0.05);
       color: var(--ink);
     }
-    .mode-btn.is-active {
+    .mode-btn.is-active,
+    .notation-btn.is-active {
       background: linear-gradient(180deg, #f1cb93, #d7a45e);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 10px -5px rgba(226, 180, 117, 0.5);
       color: #24170a;
@@ -639,6 +644,39 @@
       color: var(--gold-strong);
     }
     .song-upload-btn svg { width: 12px; height: 12px; flex: 0 0 auto; }
+    .jianpu-key-control {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+    }
+    .jianpu-key-control select {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 28px;
+      padding: 0 24px 0 10px;
+      border: 1px solid rgba(226, 180, 117, 0.32);
+      border-radius: 999px;
+      background-color: rgba(226, 180, 117, 0.07);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e2b475' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, rgba(226, 180, 117, 0.16), rgba(226, 180, 117, 0.05));
+      background-repeat: no-repeat, no-repeat;
+      background-position: right 9px center, center;
+      background-size: 8px 5px, 100% 100%;
+      color: var(--gold-strong);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .jianpu-key-control select option {
+      background: #1a130f;
+      color: #f4ecdf;
+    }
     .song-empty {
       padding: 0 4px;
       color: var(--faint);
@@ -952,6 +990,7 @@
       transform: translateX(-50%);
       transition: background 0.11s ease, color 0.11s ease, box-shadow 0.11s ease;
     }
+    .key-hint.is-empty { visibility: hidden; }
     .key.white .key-hint {
       bottom: 28px;
       border-radius: 6px;
@@ -1209,6 +1248,10 @@
       white-space: nowrap;
     }
     .practice-stat:first-child strong { color: var(--gold-strong); }
+    #practiceScore {
+      font-size: clamp(11px, 1.35vw, 17px);
+      letter-spacing: -0.045em;
+    }
     .practice-feedback {
       min-height: 15px;
       overflow: hidden;
@@ -1334,6 +1377,16 @@
     body.is-practicing .piano-foot { margin-top: 4px; }
     body.is-practicing .piano-foot .foot-group,
     body.is-practicing .piano-foot .foot-note { display: none; }
+    .jianpu-foot { display: none; }
+    body.is-jianpu .normal-hints { display: none; }
+    body.is-jianpu .hints.jianpu-hints { display: flex; }
+    body.is-jianpu .song-upload-btn { display: none !important; }
+    body.is-jianpu .piano-foot .foot-group:not(.jianpu-foot),
+    body.is-jianpu .piano-foot .foot-note { display: none; }
+    body.is-jianpu .piano-foot .jianpu-foot { display: inline-flex; }
+    body.is-practicing .jianpu-foot { display: none !important; }
+    body.is-jianpu .key.white .key-hint { min-width: 26px; padding: 0 4px; }
+    body.is-jianpu .key.black .key-hint { min-width: 21px; padding: 0 3px; font-size: 9.5px; letter-spacing: -0.02em; }
 
     /* ---------- falling notes ---------- */
     .playfield {
@@ -1579,9 +1632,9 @@
       position: relative;
       display: grid;
       place-items: center;
-      width: 150px;
-      height: 150px;
-      margin: 0 auto 11px;
+      width: 174px;
+      height: 174px;
+      margin: 0 auto 8px;
       border-radius: 50%;
       background: conic-gradient(var(--gold-strong) calc(var(--score) * 1%), rgba(255, 255, 255, 0.075) 0);
       box-shadow: 0 0 50px -14px rgba(226, 180, 117, 0.6);
@@ -1589,7 +1642,7 @@
     .score-ring::before {
       content: "";
       position: absolute;
-      inset: 7px;
+      inset: 8px;
       border-radius: 50%;
       background: radial-gradient(circle at 50% 28%, #2a2018, #130f0c 72%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -1598,12 +1651,14 @@
     #resultScore {
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 56px;
+      font-size: 31px;
       font-weight: 500;
-      line-height: 1;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .score-unit { color: var(--gold); font-size: 13px; }
+    .score-unit { color: var(--gold); font-size: 12px; }
     .result-grade {
       display: flex;
       align-items: center;
@@ -1842,8 +1897,10 @@
       .song-info { width: 100%; gap: 7px 8px; }
       .song-info > .tool-label { display: none; }
       .mode-switch { order: 1; }
-      .song-info .song-upload-btn { order: 2; margin-left: auto; }
-      .song-info .song-list { order: 3; flex: 1 1 100%; }
+      .notation-switch { order: 2; }
+      .song-info > .jianpu-key-control { order: 3; margin-left: auto; }
+      .song-info .song-upload-btn { order: 3; margin-left: auto; }
+      .song-info .song-list { order: 4; flex: 1 1 100%; }
       .song-list { gap: 3px; }
       .song-btn { height: 30px; padding-right: 9px; }
       .practice-deck { margin-top: 14px; padding: 11px 11px 9px; border-radius: 19px; }
@@ -1881,8 +1938,8 @@
       .result-overlay { padding: 14px; }
       .result-dialog { padding: 22px 16px 19px; border-radius: 22px; }
       .result-dialog h2 { font-size: 25px; }
-      .score-ring { width: 132px; height: 132px; margin-bottom: 9px; }
-      #resultScore { font-size: 49px; }
+      .score-ring { width: 148px; height: 148px; margin-bottom: 8px; }
+      #resultScore { font-size: 25px; }
       .result-stats { margin: 12px 0 9px; padding: 10px 0; }
       .result-stat span { font-size: 8.5px; letter-spacing: 0.03em; }
       .result-stat strong { font-size: 12px; }
@@ -1893,7 +1950,7 @@
       .song-btn.is-new { animation: none; }
     }
     @media (max-width: 430px) {
-      .mode-btn { padding: 0 7px; font-size: 10px; }
+      .mode-btn, .notation-btn { padding: 0 7px; font-size: 10px; }
       .song-upload-btn { padding: 0 8px 0 7px; }
       .practice-step { display: none; }
       .practice-head-actions .ghost-btn { padding: 0 8px; }
@@ -1926,13 +1983,148 @@
       .fall-judgement { bottom: 16px; font-size: 16px; }
       .fall-note .fall-key { font-size: 10px; }
     }
+    .song-btn.is-jianpu-unsupported { opacity: 0.55; }
+    .song-btn.is-jianpu-unsupported:hover { opacity: 0.82; }
+    .song-btn.is-jianpu-unsupported .song-play { border-style: dashed; }
+
+    /* ---------- 手机竖屏提示 ---------- */
+    .rotate-notice {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 28px;
+      background:
+        radial-gradient(520px 380px at 50% 30%, rgba(226, 180, 117, 0.14), transparent 65%),
+        #0d0a08;
+      color: var(--ink);
+      text-align: center;
+    }
+    .rotate-icon { width: 78px; height: 78px; color: var(--gold-strong); }
+    .rotate-icon svg { display: block; width: 100%; height: 100%; }
+    .rotate-notice strong {
+      color: var(--gold-strong);
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+    .rotate-notice p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; letter-spacing: 0.03em; }
+    @media (orientation: portrait) and (max-width: 760px) {
+      html, body { height: 100%; overflow: hidden; }
+      .rotate-notice { display: flex; }
+    }
+
+    /* ---------- 手机横屏：完整显示全部 24 键，压缩上下空间 ---------- */
+    @media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
+      body { overflow-x: hidden; }
+      .app { width: 100%; max-width: none; padding: 4px 6px; }
+      .topbar { display: none; }
+      .page-foot { display: none; }
+
+      .hero { display: block; margin: 0 0 4px; min-height: 0; }
+      .hero-copy .eyebrow, .hero-copy h1, .hero-copy .lede, .now-card { display: none; }
+      .hero-copy .hints { margin: 0; gap: 3px 11px; flex-wrap: wrap; font-size: 9px; letter-spacing: 0.02em; }
+      .hints .hint { gap: 3px; }
+      .hints kbd { height: 18px; min-width: 18px; padding: 0 4px; font-size: 9px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+      .hints kbd.wide { padding: 0 6px; }
+      .hero-copy .hints.normal-hints { display: flex; }
+      .hero-copy .hints.jianpu-hints { display: none; }
+      body.is-jianpu .hero-copy .hints.normal-hints { display: none; }
+      body.is-jianpu .hero-copy .hints.jianpu-hints { display: flex; }
+      body.is-practicing .hero { display: none !important; }
+
+      .piano { margin-top: 0; padding: 5px 7px 4px; border-radius: 16px; }
+      .piano-head { gap: 4px 8px; min-height: 0; align-items: center; }
+      .piano-logo { display: none; }
+      .toolbar { flex: 1 1 100%; justify-content: flex-start; flex-wrap: wrap; gap: 4px 8px; }
+      .tool-group { gap: 4px; }
+      .tool-label { font-size: 8px; letter-spacing: 0.06em; }
+      .song-info { width: auto; flex: 0 1 auto; flex-wrap: wrap; gap: 4px 8px; }
+      .song-info > .tool-label { display: none; }
+      .mode-switch, .notation-switch { order: 0; height: 28px; padding: 2px; }
+      .mode-btn, .notation-btn { height: 22px; padding: 0 7px; font-size: 9.5px; }
+      .song-info .song-list { order: 0; flex: 0 1 auto; gap: 2px; }
+      .song-info .song-upload-btn { order: 0; margin-left: 0; height: 26px; font-size: 9.5px; padding: 0 7px 0 6px; }
+      .song-info > .jianpu-key-control { order: 0; margin-left: 0; height: 26px; gap: 4px; }
+      .jianpu-key-control select { height: 24px; padding: 0 22px 0 8px; font-size: 9.5px; }
+      .stepper { width: 24px; height: 24px; font-size: 15px; }
+      .transpose-value { min-width: 50px; font-size: 9.5px; }
+      .song-btn { height: 26px; padding: 0 8px 0 6px; gap: 5px; font-size: 10px; }
+      .song-play { width: 16px; height: 16px; }
+      .play-controls { flex: 0 1 auto; justify-content: flex-start; gap: 8px; }
+      .sustain-btn { height: 27px; padding: 0 8px; gap: 5px; font-size: 10px; }
+      .sustain-btn kbd { min-width: 32px; height: 17px; padding: 0 4px; font-size: 8.5px; }
+      .volume { gap: 5px; margin-left: 0; }
+      .volume svg { width: 14px; height: 14px; }
+      .volume-slider { width: 62px; height: 18px; }
+      .volume-value { width: 18px; font-size: 9px; }
+      .progress-track { margin-top: 4px; }
+      .keys-frame { margin-top: 4px; padding: 3px 4px 4px; border-radius: 6px 6px 11px 11px; }
+      .felt { height: 3px; margin: 0 2px 2px; }
+      .keyboard-scroll { overflow-x: hidden; padding-bottom: 0; }
+      .playfield { width: 100%; min-width: 0; margin: 0; }
+      .keyboard { width: 100%; min-width: 0; height: clamp(146px, 45vh, 218px); }
+      .key.white .key-hint { bottom: 21px; min-width: 20px; height: 20px; padding: 0 3px; font-size: 11px; }
+      body.is-jianpu .key.white .key-hint { min-width: 22px; padding: 0 3px; font-size: 10px; }
+      .key.black { height: 60%; }
+      .key.black .key-hint { bottom: 14px; min-width: 17px; height: 17px; padding: 0 2px; font-size: 9.5px; }
+      body.is-jianpu .key.black .key-hint { min-width: 19px; padding: 0 2px; font-size: 8.5px; }
+      .key.white .key-note { bottom: 6px; font-size: 7.5px; }
+      .key.black .key-note { bottom: 4px; font-size: 6.5px; }
+      .piano-foot { display: none; }
+      .swipe-hint { display: none !important; }
+
+      body.is-practicing .piano-head { display: none; }
+      .practice-deck { margin-top: 0; padding: 4px 7px 3px; border-radius: 12px; }
+      .practice-badge { height: 17px; padding: 0 6px; font-size: 8px; letter-spacing: 0.06em; }
+      .practice-title { font-size: 16px; }
+      .practice-sub { display: none; }
+      .practice-top { flex-wrap: nowrap; align-items: center; gap: 2px 6px; }
+      .practice-head-actions { flex-wrap: nowrap; gap: 4px; margin-left: auto; }
+      .practice-step { margin-right: 2px; font-size: 8.5px; }
+      .practice-head-actions .ghost-btn { height: 22px; padding: 0 7px; font-size: 9px; }
+      .practice-mid { margin-top: 3px; gap: 5px; }
+      .practice-hud { gap: 1px; padding: 0; }
+      .practice-stat { gap: 0; }
+      .practice-stat span { font-size: 8px; letter-spacing: 0.02em; }
+      .practice-stat strong { font-size: 14px; }
+      #practiceScore { font-size: 13px; }
+      .practice-feedback { min-height: 11px; font-size: 8.5px; line-height: 1.25; white-space: nowrap; }
+      .transpose-cue { flex-direction: row; width: auto; min-width: 70px; gap: 4px; padding: 3px 6px; border-radius: 10px; }
+      .transpose-cue .cue-copy { align-items: flex-start; }
+      .transpose-cue .cue-main { flex-direction: row; gap: 3px; font-size: 9px; }
+      .transpose-cue .cue-main kbd { min-width: 18px; height: 18px; padding: 0 3px; font-size: 9px; }
+      .transpose-cue .cue-arrow { width: 20px; height: 20px; font-size: 12px; }
+      .transpose-cue .cue-need { max-width: 72px; font-size: 8px; text-align: left; white-space: nowrap; }
+      .practice-progress { display: none; }
+      .falling-zone { height: clamp(88px, 29vh, 134px); margin-bottom: 4px; border-radius: 7px 7px 4px 4px; }
+      .fall-countdown { font-size: 28px; }
+      .fall-judgement { bottom: 10px; font-size: 14px; }
+      .fall-hit-label { display: none; }
+      .fall-note .fall-key { font-size: 9px; }
+      body.is-practicing .keys-frame { margin-top: 0; }
+      body.is-practicing .keyboard { height: clamp(118px, 38vh, 185px); }
+      body.is-practicing .piano { padding: 4px 6px 3px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 340px) and (max-width: 640px) {
+      .app { padding: 2px 5px; }
+      .hero { margin-bottom: 2px; }
+      .practice-deck { padding-bottom: 2px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
       }
-      .key, .stepper, .song-btn, .sustain-btn, .mode-btn, .song-upload-btn, .ghost-btn, .dialog-btn, .result-close, .toast, .practice-progress-fill { transition: none; }
+      .key, .stepper, .song-btn, .sustain-btn, .mode-btn, .notation-btn, .song-upload-btn, .ghost-btn, .dialog-btn, .result-close, .toast, .practice-progress-fill { transition: none; }
     }
   </style>
 </head>
@@ -1954,11 +2146,18 @@
       <div class="hero-copy">
         <p class="eyebrow">Play the night · 夜曲</p>
         <h1 id="pageTitle">把键盘，变成<span class="accent">钢琴</span>。</h1>
-        <p class="lede">不必外接设备。敲下电脑键盘，或直接点击琴键，让旋律在指尖自然流淌。</p>
-        <div class="hints" aria-label="键盘演奏提示">
+        <p class="lede">不必外接设备。敲下电脑键盘，或直接点击琴键；每首曲目都可以选择钢琴或简谱模式试听、跟弹。</p>
+        <div class="hints normal-hints" aria-label="键盘演奏提示">
           <span class="hint"><kbd>R</kbd><span class="range">–</span><kbd>P</kbd><span class="hint-label">低音区</span></span>
           <span class="hint"><kbd>Z</kbd><span class="range">–</span><kbd>M</kbd><span class="hint-label">高音区</span></span>
           <span class="hint"><kbd>F</kbd><span class="range">/</span><kbd>7</kbd><span class="hint-label">移调</span></span>
+          <span class="hint"><kbd class="wide">Space</kbd><span class="hint-label">延音</span></span>
+        </div>
+        <div class="hints jianpu-hints" aria-label="简谱模式键盘提示">
+          <span class="hint"><kbd>1</kbd><span class="range">–</span><kbd>7</kbd><span class="hint-label">do–si</span></span>
+          <span class="hint"><kbd>0</kbd><span class="range">+</span><kbd>1</kbd><span class="range">–</span><kbd>7</kbd><span class="hint-label">升降音</span></span>
+          <span class="hint"><kbd class="wide">Shift</kbd><span class="range">+</span><kbd>1</kbd><span class="range">–</span><kbd>7</kbd><span class="hint-label">高八度</span></span>
+          <span class="hint"><kbd>8</kbd><span>升</span><span class="range">/</span><kbd>9</kbd><span>降</span><span class="hint-label">八度</span></span>
           <span class="hint"><kbd class="wide">Space</kbd><span class="hint-label">延音</span></span>
         </div>
       </div>
@@ -2001,7 +2200,7 @@
         <button type="button" class="transpose-cue cue-down" id="practiceCueDown" title="降低一个八度（F）">
           <span class="cue-arrow" aria-hidden="true">↓</span>
           <span class="cue-copy">
-            <span class="cue-main"><kbd>F</kbd><span>降低八度</span></span>
+            <span class="cue-main"><kbd id="practiceCueDownKey">F</kbd><span>降低八度</span></span>
             <span class="cue-need" id="practiceCueDownNeed"></span>
           </span>
         </button>
@@ -2016,7 +2215,7 @@
         </div>
         <button type="button" class="transpose-cue cue-up" id="practiceCueUp" title="升高一个八度（7）">
           <span class="cue-copy">
-            <span class="cue-main"><kbd>7</kbd><span>升高八度</span></span>
+            <span class="cue-main"><kbd id="practiceCueUpKey">7</kbd><span>升高八度</span></span>
             <span class="cue-need" id="practiceCueUpNeed"></span>
           </span>
           <span class="cue-arrow" aria-hidden="true">↑</span>
@@ -2042,10 +2241,18 @@
 
           <div class="tool-group song-info" aria-label="曲谱与练习">
             <span class="tool-label">曲谱</span>
-            <div class="mode-switch" role="group" aria-label="曲谱模式">
+            <div class="mode-switch" role="group" aria-label="演奏动作">
               <button type="button" class="mode-btn is-active" data-demo-mode="listen" aria-pressed="true" title="由页面自动演奏">试听</button>
               <button type="button" class="mode-btn" data-demo-mode="practice" aria-pressed="false" title="按落下的音符弹奏，按按键时机评分">跟弹</button>
             </div>
+            <div class="notation-switch" role="group" aria-label="演奏模式">
+              <button type="button" class="notation-btn is-active" data-notation="piano" aria-pressed="true" title="钢琴模式：使用钢琴键位与绝对音名">钢琴</button>
+              <button type="button" class="notation-btn" data-notation="jianpu" aria-pressed="false" title="简谱模式：使用简谱数字键位与音级">简谱</button>
+            </div>
+            <label class="jianpu-key-control" id="jianpuKeyControl" title="简谱调号：数字 1 对应哪个音；曲目试听/跟弹时会自动采用曲目调号" hidden>
+              <span class="tool-label">调号</span>
+              <select id="jianpuKeySelect" aria-label="简谱调号"></select>
+            </label>
             <div class="song-list" id="songList" role="group" aria-label="选择曲目"></div>
             <button type="button" class="song-upload-btn" id="uploadSongBtn" title="导入本地曲谱（JSON，支持一次多个文件）" aria-label="导入本地曲谱（JSON 文件）">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/></svg>
@@ -2103,6 +2310,13 @@
 
       <div class="piano-foot">
         <div class="swipe-hint">左右滑动琴键查看全部 · 轻触琴键演奏</div>
+        <div class="foot-group jianpu-foot" aria-label="简谱键位提示">
+          <span>简谱</span>
+          <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd><kbd>7</kbd><span>do–si</span>
+          <span class="sep">/</span><span>0+数字 升降音</span>
+          <span class="sep">/</span><span>Shift+1–7 高八度</span>
+          <span class="sep">/</span><span>8 升 · 9 降</span>
+        </div>
         <div class="foot-group" aria-label="白键键位">
           <span>白键</span>
           <kbd>R</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd><span>低音</span>
@@ -2154,6 +2368,18 @@
       </div>
     </section>
   </div>
+  <div class="rotate-notice" id="rotateNotice" role="status" aria-live="polite">
+    <div class="rotate-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="20" y="8" width="24" height="42" rx="5"/>
+        <path d="M27 14h10M29 43h6"/>
+        <path d="M5 36a27 27 0 0 0 9 18M5 36v8M5 36h8"/>
+        <path d="M59 28a27 27 0 0 0-9-18M59 28v-8M59 28h-8"/>
+      </svg>
+    </div>
+    <strong>请横屏使用</strong>
+    <p>将手机旋转为横向，全部 24 个琴键会完整显示。</p>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="piano-songs.js"></script>
@@ -2172,8 +2398,21 @@
     const BLACK_WIDTH = 4.25; // 百分比
     const MAX_TRANSPOSE = 2;
     const MAX_VOICES = 30;
-    const TRANSPOSE_UP_CODE = 'Digit7';   // 7：升高一个八度
-    const TRANSPOSE_DOWN_CODE = 'KeyF';   // F：降低一个八度
+    const PIANO_UP_CODE = 'Digit7';       // 钢琴模式：7 升高一个八度
+    const PIANO_DOWN_CODE = 'KeyF';       // 钢琴模式：F 降低一个八度
+    const JIANPU_UP_CODE = 'Digit8';      // 简谱模式：8 升高一个八度
+    const JIANPU_DOWN_CODE = 'Digit9';    // 简谱模式：9 降低一个八度
+    const JIANPU_ACCIDENTAL_CODE = 'Digit0'; // 简谱模式：按住 0 再按 1–7 弹升高半音
+    const MAX_NOTE_POINTS = 1.1;          // 单个音符最高分
+    const FULL_SCORE = 1000000;           // 满分 10^6
+    const EXTRA_PRESS_POINT_PENALTY = 0.2; // 每次多按扣 0.2 个音符分（实际扣分 = 1,000,000 × 0.2 ÷ 总音符数）
+    const JIANPU_SCALE_OFFSETS = [0, 2, 4, 5, 7, 9, 11]; // 大调 1–7 相对主音的半音数
+    const JIANPU_KEY_NAMES = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+    const JIANPU_KEY_OPTIONS = [
+      { pc: 0, label: '1=C' }, { pc: 7, label: '1=G' }, { pc: 2, label: '1=D' }, { pc: 9, label: '1=A' },
+      { pc: 4, label: '1=E' }, { pc: 11, label: '1=B' }, { pc: 6, label: '1=F♯' }, { pc: 1, label: '1=D♭' },
+      { pc: 8, label: '1=A♭' }, { pc: 3, label: '1=E♭' }, { pc: 10, label: '1=B♭' }, { pc: 5, label: '1=F' }
+    ];
 
     // [KeyboardEvent.code, 屏幕上显示的按键字符, 相对 C4 的半音数]
     // 低音区 C4–B4：白键 R T Y U I O P，黑键 5 6 8 9 0
@@ -2241,6 +2480,9 @@
     const uploadSongBtnEl = document.getElementById('uploadSongBtn');
     const songFileInputEl = document.getElementById('songFileInput');
     const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+    const notationButtons = Array.from(document.querySelectorAll('.notation-btn'));
+    const jianpuKeyControlEl = document.getElementById('jianpuKeyControl');
+    const jianpuKeySelectEl = document.getElementById('jianpuKeySelect');
     const toastEl = document.getElementById('toast');
     const practiceDeckEl = document.getElementById('practiceDeck');
     const practiceTitleEl = document.getElementById('practiceTitle');
@@ -2256,6 +2498,8 @@
     const practiceProgressFillEl = document.getElementById('practiceProgressFill');
     const practiceCueDownEl = document.getElementById('practiceCueDown');
     const practiceCueUpEl = document.getElementById('practiceCueUp');
+    const practiceCueDownKeyEl = document.getElementById('practiceCueDownKey');
+    const practiceCueUpKeyEl = document.getElementById('practiceCueUpKey');
     const practiceCueDownNeedEl = document.getElementById('practiceCueDownNeed');
     const practiceCueUpNeedEl = document.getElementById('practiceCueUpNeed');
     const fallingZoneEl = document.getElementById('fallingZone');
@@ -2291,7 +2535,10 @@
       spaceHeld: false,
       volume: Number(volumeSliderEl.value) || 72,
       sourceKind: 'idle',
-      demoMode: 'listen' // 'listen' 试听 | 'practice' 跟弹
+      demoMode: 'listen', // 'listen' 试听 | 'practice' 跟弹
+      notation: 'piano',  // 'piano' 钢琴模式 | 'jianpu' 简谱模式
+      jianpuKeyPc: 0,
+      jianpuZeroHeld: false
     };
 
     const keysByBaseMidi = new Map(); // 基础音高 -> 屏幕琴键
@@ -2386,13 +2633,51 @@
       }
     }
 
+    // 钢琴模式键位以 C 为基准；简谱模式键位以当前曲目/调号的主音为基准（数字 1 在最左侧白键）。
+    function keyboardBaseShift() {
+      return state.notation === 'jianpu' ? state.jianpuKeyPc : 0;
+    }
+
+    // 简谱输入对应的屏幕键位相对索引（以最左侧键为 60）：八度 +12，升号 +1。
+    function jianpuBaseIndex(degree, octaveUp, accidental) {
+      return 60 + JIANPU_SCALE_OFFSETS[degree - 1] + (accidental ? 1 : 0) + (octaveUp ? 12 : 0);
+    }
+
+    // 简谱模式下给全部 24 个键标注：1 #1 2 #2 3 4 #4 5 #5 6 #6 7，以及带 ' 的高八度。
+    function jianpuLabelForBaseMidi(baseMidi) {
+      const relative = baseMidi - 60;
+      if (relative < 0 || relative > 23) return null;
+      const labels = ['1', '#1', '2', '#2', '3', '4', '#4', '5', '#5', '6', '#6', '7'];
+      return labels[relative % 12] + (relative >= 12 ? "'" : '');
+    }
+
     function updateKeyLabels() {
+      const jianpuMode = state.notation === 'jianpu';
+      const shift = keyboardBaseShift();
       for (const [baseMidi, key] of keysByBaseMidi) {
-        const soundedMidi = baseMidi + state.transpose * 12;
+        const soundedMidi = baseMidi + shift + state.transpose * 12;
         const noteEl = key.querySelector('.key-note');
         const hintEl = key.querySelector('.key-hint');
         noteEl.textContent = noteLabel(soundedMidi);
-        key.setAttribute('aria-label', '琴键 ' + noteLabel(soundedMidi) + '，键盘按键 ' + hintEl.textContent);
+        if (jianpuMode) {
+          const jianpuLabel = jianpuLabelForBaseMidi(baseMidi) || '';
+          hintEl.textContent = jianpuLabel;
+          hintEl.classList.toggle('is-empty', !jianpuLabel);
+          key.setAttribute('aria-label', '琴键 ' + noteLabel(soundedMidi) + '，简谱 ' + jianpuLabel);
+        } else {
+          const info = OFFSET_INFO.get(baseMidi - KEY_MIN) || { label: '' };
+          hintEl.textContent = info.label;
+          hintEl.classList.remove('is-empty');
+          key.setAttribute('aria-label', '琴键 ' + noteLabel(soundedMidi) + '，键盘按键 ' + info.label);
+        }
+      }
+    }
+
+    function updateNotationUI() {
+      for (const button of notationButtons) {
+        const active = button.dataset.notation === state.notation;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
       }
     }
 
@@ -2402,11 +2687,24 @@
         : (state.transpose > 0 ? '+' : '−') + Math.abs(state.transpose) + ' 八度';
       transposeDownEl.disabled = state.transpose <= -MAX_TRANSPOSE;
       transposeUpEl.disabled = state.transpose >= MAX_TRANSPOSE;
-      transposeDownEl.title = '降低一个八度（键盘 F）';
-      transposeUpEl.title = '升高一个八度（键盘 7）';
-      transposeDownEl.setAttribute('aria-label', '降低一个八度（键盘 F）');
-      transposeUpEl.setAttribute('aria-label', '升高一个八度（键盘 7）');
+      const upKey = state.notation === 'jianpu' ? '8' : '7';
+      const downKey = state.notation === 'jianpu' ? '9' : 'F';
+      transposeDownEl.title = '降低一个八度（键盘 ' + downKey + '）';
+      transposeUpEl.title = '升高一个八度（键盘 ' + upKey + '）';
+      transposeDownEl.setAttribute('aria-label', '降低一个八度（键盘 ' + downKey + '）');
+      transposeUpEl.setAttribute('aria-label', '升高一个八度（键盘 ' + upKey + '）');
       updateKeyLabels();
+    }
+
+    function updateModePresentation() {
+      const jianpuMode = state.notation === 'jianpu';
+      document.body.classList.toggle('is-jianpu', jianpuMode);
+      jianpuKeyControlEl.hidden = !jianpuMode;
+      keyboardEl.setAttribute('aria-label', jianpuMode
+        ? '24 键钢琴键盘（简谱模式）。键盘 1–7 弹 do–si，按住 0 再按 1–7 弹升降音，Shift+1–7 高八度，8 升八度，9 降八度，空格键延音。'
+        : '24 键钢琴键盘（钢琴模式）。白键低音区 R T Y U I O P，高音区 Z X C V B N M；黑键低音区 5 6 8 9 0，高音区 S D G H J；F 降低八度，7 升高八度，空格键延音。');
+      updateNotationUI();
+      updateTransposeUI();
     }
 
     function changeTranspose(delta) {
@@ -2866,7 +3164,7 @@
       const rect = keyEl.getBoundingClientRect();
       const ratio = rect.height > 0 ? clamp((event.clientY - rect.top) / rect.height, 0, 1) : 0.7;
       const velocity = 0.6 + ratio * 0.33;
-      const midi = baseMidi + state.transpose * 12;
+      const midi = baseMidi + keyboardBaseShift() + state.transpose * 12;
 
       const voice = startVoice(midi, velocity, {
         group: 'user',
@@ -2918,10 +3216,55 @@
         return;
       }
 
-      if (event.code === TRANSPOSE_UP_CODE || event.code === TRANSPOSE_DOWN_CODE) {
+      if (state.notation === 'jianpu') {
+        if (editable || event.ctrlKey || event.metaKey || event.altKey) return;
+
+        if (event.code === JIANPU_UP_CODE || event.code === JIANPU_DOWN_CODE) {
+          event.preventDefault();
+          if (!event.repeat) changeTranspose(event.code === JIANPU_UP_CODE ? 1 : -1);
+          return;
+        }
+
+        if (event.code === JIANPU_ACCIDENTAL_CODE) {
+          event.preventDefault();
+          if (!event.repeat) state.jianpuZeroHeld = true;
+          return;
+        }
+
+        const jianpuMatch = /^Digit([1-7])$/.exec(event.code);
+        if (!jianpuMatch) return;
+        event.preventDefault();
+        if (event.repeat || keyboardVoices.has(event.code)) return;
+        if (!ensureAudio()) return;
+
+        const degree = Number(jianpuMatch[1]);
+        const octaveUp = Boolean(event.shiftKey);
+        const accidental = state.jianpuZeroHeld ? 1 : 0;
+        const baseIndex = jianpuBaseIndex(degree, octaveUp, accidental);
+        const midi = baseIndex + state.jianpuKeyPc + state.transpose * 12;
+        const keyEl = keysByBaseMidi.get(baseIndex) || null;
+        const velocity = 0.82 + Math.random() * 0.06;
+        const sourceLabel = '简谱 · ' + (octaveUp ? '⇧' : '') + (accidental ? '0+' : '') + degree;
+        const voice = startVoice(midi, velocity, {
+          group: 'user',
+          label: sourceLabel,
+          visualEl: keyEl,
+          kind: 'user'
+        });
+        if (!voice) return;
+        keyboardVoices.set(event.code, voice);
+        handlePracticeInput(baseIndex);
+        if (!demoRun && practice.phase === 'idle') {
+          nowHintEl.textContent = '按住 Space，让余音多停留一会儿';
+          nowClockEl.textContent = '';
+        }
+        return;
+      }
+
+      if (event.code === PIANO_UP_CODE || event.code === PIANO_DOWN_CODE) {
         if (editable || event.ctrlKey || event.metaKey || event.altKey) return;
         event.preventDefault();
-        if (!event.repeat) changeTranspose(event.code === TRANSPOSE_UP_CODE ? 1 : -1);
+        if (!event.repeat) changeTranspose(event.code === PIANO_UP_CODE ? 1 : -1);
         return;
       }
 
@@ -2967,6 +3310,11 @@
         return;
       }
 
+      if (state.notation === 'jianpu' && event.code === JIANPU_ACCIDENTAL_CODE) {
+        state.jianpuZeroHeld = false;
+        return;
+      }
+
       const voice = keyboardVoices.get(event.code);
       if (!voice) return;
       keyboardVoices.delete(event.code);
@@ -2978,6 +3326,7 @@
 
     // 页面失焦时，浏览器可能收不到 keyup，这里主动收声，避免音符卡住。
     function releaseAllPhysicalInput() {
+      state.jianpuZeroHeld = false;
       for (const voice of Array.from(keyboardVoices.values())) finishPhysicalInput(voice);
       keyboardVoices.clear();
       for (const voice of Array.from(pointerVoices.values())) finishPhysicalInput(voice);
@@ -3020,6 +3369,7 @@
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const libraryIssues = [];
     let practiceModeHintShown = false;
+    let jianpuModeHintShown = false;
 
     function cleanSongText(value, fallback, maxLength) {
       if (typeof value !== 'string') return fallback;
@@ -3060,7 +3410,30 @@
       return midi >= 12 && midi <= 120 ? midi : null;
     }
 
-    function parseNoteInput(value) {
+    function parseSongKey(value) {
+      if (value === undefined || value === null || value === '') return { pc: 0, label: '1=C' };
+      if (typeof value !== 'string') throw new Error('key 必须是类似 "1=C" 的字符串');
+      const match = /^(?:1\s*=\s*)?([A-Ga-g])([#♯b♭]?)$/.exec(value.trim());
+      if (!match) throw new Error('key 格式不正确，应为 "1=C"、"1=G"、"1=B♭" 等');
+      const base = PITCH_CLASS[match[1].toUpperCase()];
+      const accidental = match[2] === '#' || match[2] === '♯' ? 1 : (match[2] === 'b' || match[2] === '♭' ? -1 : 0);
+      const pc = ((base + accidental) % 12 + 12) % 12;
+      return { pc, label: '1=' + JIANPU_KEY_NAMES[pc] };
+    }
+
+    // 简谱音级：1–7；前缀 # / b 为升降；后缀 ' 升八度、, 降八度（可叠加）。中音区以 C4–B4 为基准。
+    function parseJianpuToken(token, tonicPc) {
+      const match = /^([#♯b♭]?)([1-7])([',]*)$/.exec(token);
+      if (!match) return null;
+      const accidental = match[1] === '#' || match[1] === '♯' ? 1 : (match[1] === 'b' || match[1] === '♭' ? -1 : 0);
+      const degree = Number(match[2]);
+      let octaveShift = 0;
+      for (const ch of match[3]) octaveShift += ch === "'" ? 1 : -1;
+      const midi = 60 + tonicPc + JIANPU_SCALE_OFFSETS[degree - 1] + accidental + octaveShift * 12;
+      return midi >= 12 && midi <= 120 ? midi : null;
+    }
+
+    function tokenizeAbsoluteNotes(value) {
       let parts;
       if (Array.isArray(value)) {
         parts = [];
@@ -3080,14 +3453,53 @@
       } else {
         return null;
       }
-      if (!parts.length) return [];
-      const notes = [];
-      for (const part of parts) {
-        const midi = parsePitch(part);
-        if (midi === null) return null;
-        notes.push(midi);
+      return parts;
+    }
+
+    function tokenizeJianpuNotes(value) {
+      let parts;
+      if (Array.isArray(value)) {
+        parts = [];
+        for (const item of value) {
+          if (typeof item !== 'string') return null;
+          for (const piece of item.split(/[\s，、]+/)) {
+            if (piece) parts.push(piece);
+          }
+        }
+      } else if (typeof value === 'string') {
+        // 简谱中的英文逗号是低八度标记，因此这里只按空白、中文逗号和顿号分隔。
+        parts = value.split(/[\s，、]+/).filter(Boolean);
+      } else {
+        return null;
       }
-      return Array.from(new Set(notes)).sort((a, b) => a - b);
+      return parts;
+    }
+
+    function parseEventNoteInput(value, tonicPc) {
+      const absoluteParts = tokenizeAbsoluteNotes(value);
+      if (absoluteParts && absoluteParts.length) {
+        const absoluteNotes = [];
+        let absoluteOk = true;
+        for (const part of absoluteParts) {
+          const midi = parsePitch(part);
+          if (midi === null) { absoluteOk = false; break; }
+          absoluteNotes.push(midi);
+        }
+        if (absoluteOk) return { notes: Array.from(new Set(absoluteNotes)).sort((a, b) => a - b), notation: 'absolute' };
+      }
+
+      const jianpuParts = tokenizeJianpuNotes(value);
+      if (jianpuParts && jianpuParts.length) {
+        const jianpuNotes = [];
+        let jianpuOk = true;
+        for (const part of jianpuParts) {
+          const midi = parseJianpuToken(part, tonicPc);
+          if (midi === null) { jianpuOk = false; break; }
+          jianpuNotes.push(midi);
+        }
+        if (jianpuOk) return { notes: Array.from(new Set(jianpuNotes)).sort((a, b) => a - b), notation: 'jianpu' };
+      }
+      return null;
     }
 
     function normalizeSong(raw, fallbackId, source) {
@@ -3100,6 +3512,8 @@
       if (raw.events.length > 4000) throw new Error('events 最多 4000 个事件');
       const gate = raw.gate === undefined ? 0.86 : Number(raw.gate);
       if (!Number.isFinite(gate) || gate < 0.5 || gate > 1.2) throw new Error('gate 必须在 0.5–1.2 之间');
+      const keyInfo = parseSongKey(raw.key);
+      let notation = null;
 
       const events = [];
       raw.events.forEach((item, index) => {
@@ -3118,14 +3532,20 @@
           return;
         }
         if (item.notes === undefined || item.notes === null) throw new Error(where + '需要 notes（音符），或使用 rest: true 表示休止');
-        const notes = parseNoteInput(item.notes);
-        if (notes === null || notes.length === 0) throw new Error(where + '的 notes 格式不正确（示例："C4 E4 G4"）');
+        const parsed = parseEventNoteInput(item.notes, keyInfo.pc);
+        if (!parsed || parsed.notes.length === 0) {
+          throw new Error(where + '的 notes 格式不正确（简谱示例："1 3 5"，绝对音名示例："C4 E4 G4"）');
+        }
+        if (notation && notation !== parsed.notation) {
+          throw new Error('同一首曲目请统一使用简谱或绝对音名，不要混用（' + where + '）');
+        }
+        notation = parsed.notation;
         const rawBeats = item.beats === undefined ? 1 : item.beats;
         const beats = Number(rawBeats);
         if (!Number.isFinite(beats) || beats <= 0 || beats > 64) throw new Error(where + '的 beats 必须是大于 0 且不超过 64 的数字');
         const velocity = item.velocity === undefined ? 0.88 : Number(item.velocity);
         if (!Number.isFinite(velocity) || velocity < 0.1 || velocity > 1) throw new Error(where + '的 velocity 必须在 0.1–1 之间');
-        events.push({ notes, beats, velocity, rest: false });
+        events.push({ notes: parsed.notes, beats, velocity, rest: false });
       });
 
       const noteEvents = events.filter((event) => !event.rest);
@@ -3133,6 +3553,7 @@
       const practiceSteps = noteEvents.map((event) => event.notes.slice());
       const allNotes = noteEvents.reduce((list, event) => list.concat(event.notes), []);
       const totalBeats = events.reduce((sum, event) => sum + event.beats, 0);
+      const hasChord = noteEvents.some((event) => event.notes.length > 1);
       return {
         idInput: sanitizeSongId(raw.id) || sanitizeSongId(fallbackId),
         title,
@@ -3141,6 +3562,11 @@
         difficulty: cleanSongText(raw.difficulty, '', 24),
         bpm,
         gate,
+        key: keyInfo.label,
+        jianpuKeyPc: keyInfo.pc,
+        jianpuKeyLabel: keyInfo.label,
+        notation: notation || 'absolute',
+        hasChord,
         source: source || 'builtin',
         events,
         practiceSteps,
@@ -3196,7 +3622,8 @@
       button.type = 'button';
       button.className = 'song-btn';
       button.dataset.song = song.id;
-      button.title = song.subtitle ? song.title + ' · ' + song.subtitle : song.title;
+      const detail = [song.notation === 'jianpu' ? '简谱 ' + song.jianpuKeyLabel : null, song.subtitle].filter(Boolean).join(' · ');
+      button.title = detail ? song.title + ' · ' + detail : song.title;
       button.setAttribute('aria-pressed', 'false');
 
       const icon = document.createElement('span');
@@ -3254,14 +3681,27 @@
       }
     }
 
+    function populateJianpuKeyOptions() {
+      jianpuKeySelectEl.textContent = '';
+      for (const option of JIANPU_KEY_OPTIONS) {
+        const el = document.createElement('option');
+        el.value = String(option.pc);
+        el.textContent = option.label;
+        jianpuKeySelectEl.appendChild(el);
+      }
+      jianpuKeySelectEl.value = String(state.jianpuKeyPc);
+    }
+
     function updateSongStates() {
       for (const button of songButtons) {
         const song = songsById.get(button.dataset.song);
         if (!song) continue;
         const listening = state.demoMode === 'listen' && Boolean(demoRun) && demoRun.songId === song.id;
         const practicing = state.demoMode === 'practice' && practice.songId === song.id && practice.phase !== 'idle';
+        const jianpuUnsupported = state.notation === 'jianpu' && song.hasChord;
         button.classList.toggle('is-playing', listening);
         button.classList.toggle('is-selected', practicing);
+        button.classList.toggle('is-jianpu-unsupported', jianpuUnsupported);
         button.setAttribute('aria-pressed', String(listening || practicing));
 
         let label;
@@ -3272,7 +3712,12 @@
         } else {
           label = (listening ? '停止示范曲：' : '播放示范曲：') + song.title;
         }
+        if (jianpuUnsupported) label += '（含和弦，简谱模式不支持）';
         button.setAttribute('aria-label', label);
+
+        const detail = [song.notation === 'jianpu' ? '简谱 ' + song.jianpuKeyLabel : null, song.subtitle].filter(Boolean).join(' · ');
+        button.title = (detail ? song.title + ' · ' + detail : song.title)
+          + (jianpuUnsupported ? ' · 简谱模式不支持（含和弦）' : '');
       }
     }
 
@@ -3295,6 +3740,12 @@
     }
 
     function handleSongClick(songId) {
+      const song = songsById.get(songId);
+      if (!song) return;
+      if (state.notation === 'jianpu' && song.hasChord) {
+        showToast('《' + song.title + '》包含和弦，简谱模式暂不支持；请切换到「钢琴」模式后再试。', 'warn', 4200);
+        return;
+      }
       if (state.demoMode === 'practice') {
         if (practice.phase !== 'idle' && practice.songId === songId) {
           if (practice.phase === 'playing') showToast('这首曲目正在跟弹中，可以点“重新开始”从头再来。', 'info', 2300);
@@ -3315,11 +3766,37 @@
       stopDemo();
       state.demoMode = mode;
       updateModeUI();
+      updateModePresentation();
       updateSongStates();
       if (mode === 'practice' && !practiceModeHintShown) {
         practiceModeHintShown = true;
         showToast('已切到跟弹模式：点击曲名开始，音符会从上方落下，落到按键线时按下对应键。', 'info', 3600);
       }
+    }
+
+    function setNotation(notation) {
+      if (notation !== 'piano' && notation !== 'jianpu') return;
+      if (state.notation === notation) return;
+      if (practice.phase !== 'idle') exitPractice({ silent: true });
+      if (demoRun) stopDemo();
+      state.notation = notation;
+      state.jianpuZeroHeld = false;
+      jianpuKeySelectEl.disabled = false;
+      updateModePresentation();
+      updateSongStates();
+      if (notation === 'jianpu' && !jianpuModeHintShown) {
+        jianpuModeHintShown = true;
+        showToast('已切到简谱模式：1–7 弹 do–si，按住 0 再按数字弹升降音，8 升八度、9 降八度；含和弦的曲目暂不支持。', 'info', 5200);
+      }
+    }
+
+    function songMetaLine(song) {
+      return [
+        song.notation === 'jianpu' ? '简谱 ' + song.jianpuKeyLabel : null,
+        song.subtitle,
+        song.difficulty,
+        song.bpm + ' BPM'
+      ].filter(Boolean).join(' · ');
     }
 
     async function handleSongFiles() {
@@ -3390,9 +3867,21 @@
     function startDemo(songId) {
       const song = songsById.get(songId);
       if (!song) return;
+      if (state.notation === 'jianpu' && song.hasChord) {
+        showToast('《' + song.title + '》包含和弦，简谱模式暂不支持；请切换到「钢琴」模式后再试。', 'warn', 4200);
+        return;
+      }
       if (practice.phase !== 'idle') exitPractice({ silent: true });
       if (demoRun) stopDemo();
       if (!ensureAudio()) return;
+
+      if (state.notation === 'jianpu') {
+        state.jianpuKeyPc = clamp(Number(song.jianpuKeyPc) || 0, 0, 11);
+        jianpuKeySelectEl.value = String(state.jianpuKeyPc);
+        jianpuKeySelectEl.disabled = true;
+        state.jianpuZeroHeld = false;
+        updateKeyLabels();
+      }
 
       const beatMs = 60000 / song.bpm;
       const totalMs = song.totalBeats * beatMs;
@@ -3429,7 +3918,8 @@
           later(() => {
             const chordVoices = [];
             for (const baseMidi of event.notes) {
-              const visualEl = keysByBaseMidi.get(baseMidi) || null;
+              const visualIndex = state.notation === 'jianpu' ? baseMidi - state.jianpuKeyPc : baseMidi;
+              const visualEl = keysByBaseMidi.get(visualIndex) || null;
               const voice = startVoice(baseMidi + state.transpose * 12, event.velocity, {
                 group: 'demo',
                 label: '示范曲 · ' + song.title,
@@ -3476,6 +3966,7 @@
         if (voice.group === 'demo') dampVoice(voice, 0.085);
       }
 
+      if (state.notation === 'jianpu') jianpuKeySelectEl.disabled = false;
       updateSongStates();
       progressFillEl.style.transform = 'scaleX(0)';
       nowClockEl.textContent = '';
@@ -3496,10 +3987,10 @@
     }
 
     function gradeForScore(score) {
-      if (score >= 100) return { letter: 'S', label: '完美演奏', message: '每个音都踩在点上，演奏非常精准！' };
-      if (score >= 95) return { letter: 'A', label: '非常出色', message: '几乎完美！键位和时机都把握得很棒。' };
-      if (score >= 85) return { letter: 'B', label: '表现不错', message: '节奏已经不错了，试着让按键再贴近按键线一点。' };
-      if (score >= 70) return { letter: 'C', label: '继续加油', message: '已经能完整弹下来，多练几遍，时机还可以更准。' };
+      if (score >= FULL_SCORE) return { letter: 'S', label: '完美演奏', message: '每个音都踩在点上，拿到满分！' };
+      if (score >= 950000) return { letter: 'A', label: '非常出色', message: '几乎满分！键位和时机都把握得很棒。' };
+      if (score >= 850000) return { letter: 'B', label: '表现不错', message: '节奏已经不错了，试着让按键再贴近按键线一点。' };
+      if (score >= 700000) return { letter: 'C', label: '继续加油', message: '已经能完整弹下来，多练几遍，时机还可以更准。' };
       return { letter: 'D', label: '再来一次', message: '别着急，先跟着落键熟悉键位，再慢慢跟上速度。' };
     }
 
@@ -3544,8 +4035,11 @@
 
     function computePracticeScore() {
       if (!practice.totalNotes) return 0;
-      const timingScore = (practice.pointsSum / practice.totalNotes) * 100;
-      return clamp(Math.round(timingScore - practice.extraCount * 2), 0, 100);
+      // 基础分 = min(1,000,000, 1,000,000 × 音符得分总和 ÷ (总音符数 × 1.0))。
+      // 多按扣分 = 多按次数 × (1,000,000 × 0.2 ÷ 总音符数)，总音符数越多，每次多按扣得越少。
+      const baseScore = Math.min(FULL_SCORE, FULL_SCORE * (practice.pointsSum / (practice.totalNotes * 1.0)));
+      const extraPenalty = FULL_SCORE * (practice.extraCount * EXTRA_PRESS_POINT_PENALTY / (practice.totalNotes * 1.0));
+      return clamp(Math.round(baseScore - extraPenalty), 0, FULL_SCORE);
     }
 
     function updatePracticeHud() {
@@ -3577,16 +4071,25 @@
       setPracticeCountdownText(text);
     }
 
+    function cueShortcutKeys() {
+      return state.notation === 'jianpu' ? { up: '8', down: '9' } : { up: '7', down: 'F' };
+    }
+
     function clearPracticeCues() {
+      const keys = cueShortcutKeys();
       practice.cueUpNeeded = null;
       practice.cueDownNeeded = null;
       practice.lastCueKey = '';
+      practiceCueUpKeyEl.textContent = keys.up;
+      practiceCueDownKeyEl.textContent = keys.down;
+      practiceCueUpEl.title = '升高一个八度（键盘 ' + keys.up + '）';
+      practiceCueDownEl.title = '降低一个八度（键盘 ' + keys.down + '）';
       practiceCueUpEl.classList.remove('is-needed');
       practiceCueDownEl.classList.remove('is-needed');
       practiceCueUpNeedEl.textContent = '';
       practiceCueDownNeedEl.textContent = '';
-      practiceCueUpEl.setAttribute('aria-label', '升高一个八度（键盘 7）');
-      practiceCueDownEl.setAttribute('aria-label', '降低一个八度（键盘 F）');
+      practiceCueUpEl.setAttribute('aria-label', '升高一个八度（键盘 ' + keys.up + '）');
+      practiceCueDownEl.setAttribute('aria-label', '降低一个八度（键盘 ' + keys.down + '）');
       practiceCueUpEl.disabled = state.transpose >= MAX_TRANSPOSE;
       practiceCueDownEl.disabled = state.transpose <= -MAX_TRANSPOSE;
     }
@@ -3610,7 +4113,7 @@
     function applyLaneToPracticeTile(note) {
       const el = note.el;
       if (!el) return;
-      const baseMidi = note.midi - state.transpose * 12;
+      const baseMidi = note.midi - keyboardBaseShift() - state.transpose * 12;
       const lane = practice.lanes.get(baseMidi);
       if (!lane) {
         el.hidden = true;
@@ -3678,6 +4181,8 @@
 
     function updatePracticeCues(now) {
       const T = state.transpose;
+      const keyShift = keyboardBaseShift();
+      const keys = cueShortcutKeys();
       let up = null;
       let down = null;
       if (practice.phase !== 'idle' && practice.notes.length) {
@@ -3687,19 +4192,19 @@
           if (note.state !== 'pending') continue;
           if (note.when + practice.hitWindowMs < now) continue;
 
-          const baseAtCurrent = note.midi - 12 * T;
+          const baseAtCurrent = note.midi - keyShift - 12 * T;
           if (baseAtCurrent >= KEY_MIN && baseAtCurrent <= KEY_MAX) continue;
 
           let targetT = T;
           let direction;
           if (baseAtCurrent > KEY_MAX) {
             direction = 'up';
-            while (targetT < MAX_TRANSPOSE && note.midi - 12 * targetT > KEY_MAX) targetT++;
+            while (targetT < MAX_TRANSPOSE && note.midi - keyShift - 12 * targetT > KEY_MAX) targetT++;
           } else {
             direction = 'down';
-            while (targetT > -MAX_TRANSPOSE && note.midi - 12 * targetT < KEY_MIN) targetT--;
+            while (targetT > -MAX_TRANSPOSE && note.midi - keyShift - 12 * targetT < KEY_MIN) targetT--;
           }
-          const mapped = note.midi - 12 * targetT;
+          const mapped = note.midi - keyShift - 12 * targetT;
           if (mapped < KEY_MIN || mapped > KEY_MAX) continue;
 
           const bucket = direction === 'up' ? up : down;
@@ -3721,10 +4226,14 @@
       const cueKeyDown = down
         ? 'down:' + down.targetT + ':' + down.count + ':' + down.firstNote.id
         : 'down:-';
-      const combinedKey = T + '|' + cueKey + '|' + cueKeyDown;
+      const combinedKey = state.notation + '|' + keyShift + '|' + T + '|' + cueKey + '|' + cueKeyDown;
       if (combinedKey === practice.lastCueKey) return;
       practice.lastCueKey = combinedKey;
 
+      practiceCueUpKeyEl.textContent = keys.up;
+      practiceCueDownKeyEl.textContent = keys.down;
+      practiceCueUpEl.title = '升高一个八度（键盘 ' + keys.up + '）';
+      practiceCueDownEl.title = '降低一个八度（键盘 ' + keys.down + '）';
       practiceCueUpEl.disabled = T >= MAX_TRANSPOSE;
       practiceCueDownEl.disabled = T <= -MAX_TRANSPOSE;
       practiceCueUpEl.classList.toggle('is-needed', Boolean(up));
@@ -3732,17 +4241,17 @@
 
       if (up) {
         practiceCueUpNeedEl.textContent = '需升 · ' + noteLabel(up.firstNote.midi) + (up.count > 1 ? ' 等' + up.count + '音' : '');
-        practiceCueUpEl.setAttribute('aria-label', '接下来需要升高八度（按 7 或点击按钮）：' + noteLabel(up.firstNote.midi));
+        practiceCueUpEl.setAttribute('aria-label', '接下来需要升高八度（按 ' + keys.up + ' 或点击按钮）：' + noteLabel(up.firstNote.midi));
       } else {
         practiceCueUpNeedEl.textContent = '';
-        practiceCueUpEl.setAttribute('aria-label', '升高一个八度（键盘 7）');
+        practiceCueUpEl.setAttribute('aria-label', '升高一个八度（键盘 ' + keys.up + '）');
       }
       if (down) {
         practiceCueDownNeedEl.textContent = '需降 · ' + noteLabel(down.firstNote.midi) + (down.count > 1 ? ' 等' + down.count + '音' : '');
-        practiceCueDownEl.setAttribute('aria-label', '接下来需要降低八度（按 F 或点击按钮）：' + noteLabel(down.firstNote.midi));
+        practiceCueDownEl.setAttribute('aria-label', '接下来需要降低八度（按 ' + keys.down + ' 或点击按钮）：' + noteLabel(down.firstNote.midi));
       } else {
         practiceCueDownNeedEl.textContent = '';
-        practiceCueDownEl.setAttribute('aria-label', '降低一个八度（键盘 F）');
+        practiceCueDownEl.setAttribute('aria-label', '降低一个八度（键盘 ' + keys.down + '）');
       }
     }
 
@@ -3822,7 +4331,7 @@
         tone = 'good';
         practice.goodCount += 1;
       }
-      const points = 1 - 0.4 * Math.min(1, absoluteError / practice.hitWindowMs);
+      const points = MAX_NOTE_POINTS * (1 - 0.4 * Math.min(1, absoluteError / practice.hitWindowMs));
       note.state = 'hit';
       note.errorMs = errorMs;
       note.grade = grade;
@@ -3843,7 +4352,8 @@
       practice.combo = 0;
       flashWrongKey(keysByBaseMidi.get(baseMidi) || null);
       showPracticeJudgement('多按', 'error');
-      setPracticeFeedback('多按了一个键 · -2 分', 'error');
+      const penalty = Math.round(FULL_SCORE * EXTRA_PRESS_POINT_PENALTY / practice.totalNotes);
+      setPracticeFeedback('多按了一个键 · -' + penalty.toLocaleString('en-US') + ' 分', 'error');
       updatePracticeHud();
     }
 
@@ -3854,7 +4364,7 @@
       if (now > practice.finishAtPerf) return;
 
       markExpiredPracticeNotes(now, false);
-      const pitch = baseMidi + state.transpose * 12;
+      const pitch = baseMidi + keyboardBaseShift() + state.transpose * 12;
       let best = null;
       let bestDiff = Infinity;
       for (let i = practice.checkIndex; i < practice.notes.length; i++) {
@@ -3867,8 +4377,28 @@
           bestDiff = diff;
         }
       }
-      if (best) hitPracticeNote(best, now);
-      else registerExtraPracticePress(baseMidi);
+      if (best) {
+        hitPracticeNote(best, now);
+        return;
+      }
+
+      // 多按判定：同音高的某个音符此刻仍能得分（得分 > 0），或按下时尚未结束，都不算多按。
+      let openNote = null;
+      for (const note of practice.notes) {
+        if (note.midi !== pitch) continue;
+        const withinHitWindow = Math.abs(now - note.when) <= practice.hitWindowMs;
+        const positiveScoreNow = withinHitWindow && (note.state === 'pending' || (note.state === 'hit' && note.points > 0));
+        const notEndedYet = now <= note.when + note.durationMs;
+        if (positiveScoreNow || notEndedYet) {
+          openNote = note;
+          break;
+        }
+      }
+      if (openNote) {
+        setPracticeFeedback(now < openNote.when - practice.hitWindowMs ? '还未到时机 · 不计多按' : '音符尚未结束 · 不计多按', '');
+        return;
+      }
+      registerExtraPracticePress(baseMidi);
     }
 
     function practiceFrame() {
@@ -3906,6 +4436,10 @@
     function startPractice(songId) {
       const song = songsById.get(songId);
       if (!song) return;
+      if (state.notation === 'jianpu' && song.hasChord) {
+        showToast('《' + song.title + '》包含和弦，简谱模式暂不支持；请切换到「钢琴」模式后再试。', 'warn', 4200);
+        return;
+      }
       if (!song.practiceable) {
         showToast('《' + song.title + '》含有无法通过移调演奏的音符，只能试听。', 'warn', 4200);
         return;
@@ -3929,6 +4463,13 @@
       }
       keyboardVoices.clear();
       pointerVoices.clear();
+
+      if (state.notation === 'jianpu') {
+        state.jianpuKeyPc = clamp(Number(song.jianpuKeyPc) || 0, 0, 11);
+        jianpuKeySelectEl.value = String(state.jianpuKeyPc);
+        jianpuKeySelectEl.disabled = true;
+        state.jianpuZeroHeld = false;
+      }
 
       const beatMs = 60000 / song.bpm;
       const fallMs = clamp(beatMs * 4, 1600, 4000);
@@ -4007,7 +4548,7 @@
       });
 
       practiceTitleEl.textContent = song.title;
-      practiceSubEl.textContent = [song.subtitle, song.difficulty, song.bpm + ' BPM'].filter(Boolean).join(' · ');
+      practiceSubEl.textContent = (state.notation === 'jianpu' ? '简谱模式 · ' : '') + songMetaLine(song);
       practiceStepEl.textContent = song.totalNotes + ' 个音 · ' + song.bpm + ' BPM';
 
       heroEl.hidden = true;
@@ -4017,7 +4558,7 @@
       state.demoMode = 'practice';
       updateModeUI();
       updateSongStates();
-      updateTransposeUI();
+      updateModePresentation();
       updatePracticeHud();
       practiceProgressFillEl.style.transform = 'scaleX(0)';
       clearPracticeCues();
@@ -4078,10 +4619,11 @@
       const grade = gradeForScore(score);
 
       resultTitleEl.textContent = song.title;
-      resultSubtitleEl.textContent = [song.subtitle, song.difficulty, song.bpm + ' BPM'].filter(Boolean).join(' · ') || '跟弹练习完成';
-      resultScoreEl.textContent = String(score);
-      resultRingEl.style.setProperty('--score', String(score));
-      resultRingEl.setAttribute('aria-label', '得分 ' + score + ' 分');
+      resultSubtitleEl.textContent = songMetaLine(song) || '跟弹练习完成';
+      const scoreText = score.toLocaleString('en-US');
+      resultScoreEl.textContent = scoreText;
+      resultRingEl.style.setProperty('--score', ((score / FULL_SCORE) * 100).toFixed(3));
+      resultRingEl.setAttribute('aria-label', '得分 ' + scoreText + ' 分');
       resultGradeLetterEl.textContent = grade.letter;
       resultGradeLabelEl.textContent = grade.label;
       resultAccuracyEl.textContent = computePracticeAccuracy() + '%';
@@ -4136,6 +4678,8 @@
       fallingZoneEl.hidden = true;
       practiceDeckEl.hidden = true;
       document.body.classList.remove('is-practicing');
+      state.jianpuZeroHeld = false;
+      jianpuKeySelectEl.disabled = false;
       heroEl.hidden = false;
       updateSongStates();
 
@@ -4193,6 +4737,13 @@
       });
     }
 
+    for (const button of notationButtons) {
+      button.addEventListener('click', () => {
+        setNotation(button.dataset.notation);
+        button.blur();
+      });
+    }
+
     uploadSongBtnEl.addEventListener('click', () => {
       songFileInputEl.click();
     });
@@ -4233,6 +4784,16 @@
     });
     document.addEventListener('keydown', onResultDialogKeydown, true);
 
+    jianpuKeySelectEl.addEventListener('change', () => {
+      if (demoRun || practice.phase !== 'idle') {
+        jianpuKeySelectEl.value = String(state.jianpuKeyPc);
+        return;
+      }
+      state.jianpuKeyPc = Number(jianpuKeySelectEl.value) || 0;
+      state.jianpuZeroHeld = false;
+      updateKeyLabels();
+    });
+
     /* ============================================================
        初始化
        ============================================================ */
@@ -4240,8 +4801,9 @@
     setupMeter();
     loadBuiltinSongs();
     refreshSongButtons();
+    populateJianpuKeyOptions();
     updateModeUI();
-    updateTransposeUI();
+    updateModePresentation();
     updateVolumeUI();
     syncSustainUI();
     updateAudioStatus();
